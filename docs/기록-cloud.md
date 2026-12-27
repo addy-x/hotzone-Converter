@@ -55,14 +55,21 @@ Addy: "핫존컨버터도 뭔가 방법 없나 페디가 업데이트 가능하�
 
 ### Windows에서 할 일
 
-하나씩, 낮은 우선순위로 합니다. 저장소 폴더에서 PowerShell로 합니다.
+노트북에서 합니다(어느 Windows PC에서 해도 같습니다). 하나씩, 낮은 우선순위로 합니다. 1~3은 화면을 보지 않고 할 수 있고, 4부터는 창과 트레이를 눌러야 합니다.
 
-1. **준비.** `dotnet --list-sdks`에 8.0이 있어야 합니다. FFmpeg와 그 라이선스는 0.3.0 폴더에 든 것을 씁니다. 0.3.0 폴더가 없으면 BtbN의 `n8.1` `win64-lgpl`(shared 아님) 빌드에서 `ffmpeg.exe`와 `LICENSE.txt`를 꺼냅니다.
+1. **준비.** `dotnet --list-sdks`에 8.0이 있어야 합니다(더 새것만 있으면 시험이 안 돕니다). 없으면 설치하기 전에 Addy에게 묻습니다. FFmpeg와 그 라이선스 글은 공개된 0.3.0 zip에 든 것을 씁니다. 그 zip은 4번의 "압축을 풀어 쓰던 0.3.0"으로도 씁니다.
    ```powershell
    (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
    dotnet --list-sdks
+   git clone -b setup-installer https://github.com/addy-x/hotzone-converter hotzone-converter     # 이미 있으면 git fetch 다음 git switch setup-installer
+   cd hotzone-converter
    $run = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run).HotzoneConverter
-   $before = if ($run) { Split-Path $run.Trim('"') } else { 'C:\Tools\HotzoneConverter' }; $before     # 0.3.0이 있는 곳
+   $before = if ($run) { Split-Path $run.Trim('"') } else { 'C:\Tools\HotzoneConverter' }; $before     # 쓰던 0.3.0이 있는 곳
+   if (-not (Test-Path "$before\HotzoneConverter.exe")) {     # 이 PC에 없으면 받아서 푼다
+     $ProgressPreference = 'SilentlyContinue'
+     Invoke-WebRequest https://github.com/addy-x/hotzone-converter/releases/download/v0.3.0/HotzoneConverter-win-x64.zip -OutFile "$env:TEMP\hz-0.3.0.zip" -UseBasicParsing
+     $before = 'C:\Tools\HotzoneConverter'; Expand-Archive "$env:TEMP\hz-0.3.0.zip" $before
+   }
    $ff = "$env:TEMP\hz-ffmpeg"; New-Item -ItemType Directory -Force $ff | Out-Null
    Copy-Item "$before\tools\ffmpeg\ffmpeg.exe" $ff; Copy-Item "$before\licenses\FFmpeg-LICENSE.txt" "$ff\LICENSE.txt"
    ```
@@ -74,14 +81,15 @@ Addy: "핫존컨버터도 뭔가 방법 없나 페디가 업데이트 가능하�
    ```
    - [ ] 시험이 모두 통과하고 `dist`에 zip 두 개가 생긴다
    - [ ] `hz-preview`의 패널, 알림, 회전 목록, 설정, 그림 표가 시안과 같다
-3. **백업.** 트레이에서 0.3.0을 종료한 다음 합니다.
+3. **백업.** 쓰던 0.3.0이 있으면 트레이에서 종료한 다음 합니다. 쓴 적이 없는 PC면 설정 폴더가 없으니 건너뜁니다.
    ```powershell
    $b = "$HOME\hotzone-backup"; New-Item -ItemType Directory $b | Out-Null
    Copy-Item "$env:APPDATA\HotzoneConverter" "$b\Roaming" -Recurse
    New-Item -ItemType Directory "$b\Local" | Out-Null; Copy-Item "$env:LOCALAPPDATA\HotzoneConverter\*.json", "$env:LOCALAPPDATA\HotzoneConverter\*.log" "$b\Local"
    reg export "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" "$b\Run.reg" /y
    ```
-4. **옮겨 오기.** 0.3.0을 다시 켠 채로 `dist\Hotzone-Converter-Setup.exe`를 더블클릭합니다.
+4. **옮겨 오기.** `$before`의 0.3.0을 켜고(처음이면 설정을 하나 바꾸고 파일도 하나 변환해 두고) `dist\Hotzone-Converter-Setup.exe`를 더블클릭합니다.
+   - [ ] 회사에서 관리하는 PC라면 서명 없는 설치 파일을 막지 않는다. 막으면 돌아가지 말고 Addy에게 알린다
    - [ ] 관리자 권한을 묻지 않고, 예전 버전을 트레이에서 종료해 달라는 창이 나온다. 종료하고 [다시 시도]를 누르면 이어서 설치하고 새 버전을 켠다
    - [ ] "설치된 앱"에 `Hotzone Converter 0.4.0`이 새 아이콘으로 나오고, 시작 메뉴에서 찾아진다
    - [ ] 설정과 작업 기록이 그대로다. 자동 실행이 새 위치를 가리킨다. 예전 폴더가 그대로 있다
@@ -120,4 +128,4 @@ Addy: "핫존컨버터도 뭔가 방법 없나 페디가 업데이트 가능하�
 
 - [ ] 위의 Windows 확인
 - [ ] Addy 최종 검토, 그다음 push와 릴리스(태그 `v0.4.0`, zip 두 개)
-- [ ] 집 PC에 아직 올리지 않은 `PROJECT.md`가 있으면 이 기록을 거기에 합치기
+- [ ] 다른 PC에 아직 올리지 않은 `PROJECT.md`가 있으면 이 기록을 거기에 합치기
