@@ -26,6 +26,8 @@
     <ProjectReference Include="..\..\src\Hotzone.Core\Hotzone.Core.csproj" />
     <ProjectReference Include="..\..\src\Hotzone.Converters\Hotzone.Converters.csproj" />
     <ProjectReference Include="..\..\src\Hotzone.Cli\Hotzone.Cli.csproj" />
+    <!-- RunningApp.cs가 Core에도 있어 이름이 겹치지 않게 별칭으로 부른다 -->
+    <ProjectReference Include="..\..\src\Hotzone.Setup\Hotzone.Setup.csproj" Aliases="setup" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    설치 프로그램과 제거 프로그램. 같은 코드를 두 번 만든다 (scripts/publish.ps1).
+      -p:Payload=<zip>  앱을 품은 Hotzone-Converter-Setup.exe
+      (없으면)          앱 폴더에 함께 들어가는 uninstall.exe
+    앱의 DLL과 런타임을 쓰지 않고 혼자 돈다: 앱 폴더를 통째로 바꾸거나 지워야 하기 때문이다.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Hotzone.Setup</RootNamespace>
+    <AssemblyName>uninstall</AssemblyName>
+    <AssemblyName Condition="'$(Payload)' != ''">Hotzone-Converter-Setup</AssemblyName>
+    <AssemblyTitle>Hotzone Converter 제거</AssemblyTitle>
+    <AssemblyTitle Condition="'$(Payload)' != ''">Hotzone Converter 설치</AssemblyTitle>
+    <!-- 앱과 같은 그림. app.ico를 바꾸면 설치 파일도 함께 바뀐다 -->
+    <ApplicationIcon>..\Hotzone.App\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 앱과 주고받는 신호. 어셈블리를 통째로 참조하지 않고 이 파일만 쓴다 -->
+    <Compile Include="..\Hotzone.Core\RunningApp.cs" Link="RunningApp.cs" />
+    <EmbeddedResource Include="$(Payload)" LogicalName="payload.zip" Condition="'$(Payload)' != ''" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hotzone.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,7 @@
-<#
-배포 파일 만들기: dist\HotzoneConverter\ 폴더와 dist\HotzoneConverter-win-x64.zip
+﻿<#
+배포 파일 만들기. 릴리스에는 zip 두 개를 올린다
+- dist\Hotzone-Converter-Setup.zip      설치 파일 (scripts\make-setup.ps1)
+- dist\HotzoneConverter-win-x64.zip     설치하지 않고 풀어 쓰는 폴더. dist\HotzoneConverter\ 와 같은 내용
 - self-contained 폴더 배포 (단일 파일로 묶지 않음: LGPL DLL과 FFmpeg를 사용자가 교체할 수 있어야 한다)
 - FFmpeg LGPL 빌드를 tools\ffmpeg\ 에, 라이선스 고지를 licenses\ 에 함께 넣는다
 사용: powershell -File scripts\publish.ps1 [-FfmpegDir <ffmpeg.exe가 있는 폴더>]
@@ -43,3 +45,5 @@ $zip = Join-Path $Out "HotzoneConverter-win-x64.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path "$app\*" -DestinationPath $zip
 "완료: $zip ({0:N1} MB)" -f ((Get-Item $zip).Length / 1MB)
+
+& (Join-Path $PSScriptRoot "make-setup.ps1") -App $app -Out $Out

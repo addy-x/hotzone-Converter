@@ -19,6 +19,7 @@ public partial class App : Application
     private ToastHost? _toasts;
     private JobHistory? _history;
     private AppSettings _settings = new();
+    private RunningApp? _running;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -33,6 +34,11 @@ public partial class App : Application
         if (e.Args is ["--make-icon", var iconPath])
         {
             TrayIcon.SaveIco(iconPath);
+            Shutdown();
+            return;
+        }
+        if (!ClaimSingleInstance())
+        {
             Shutdown();
             return;
         }
@@ -90,6 +96,53 @@ public partial class App : Application
         });
         _hook.Start();
         _tray = CreateTray();
+        _running!.Listen(quit: () => Dispatcher.Invoke(QuitForSetup),
+            waiting: () => Dispatcher.BeginInvoke(() =>
+            {
+                Log.Info("설치 프로그램이 끝내 달라고 함: 변환이 끝나기를 기다림");
+                _tray.ShowBalloonTip(5000, "Hotzone Converter", "하던 변환이 끝나면 새 버전으로 바꿉니다.", Forms.ToolTipIcon.Info);
+            }),
+            show: () => Dispatcher.BeginInvoke(() => OpenSettings()));
+    }
+
+    /// <summary>둘이 켜지면 메뉴가 두 번 뜬다. 이미 켜져 있으면 그쪽의 환경설정을 열고 false.</summary>
+    private bool ClaimSingleInstance()
+    {
+        _running = RunningApp.TryStart();
+        if (_running is null)
+        {
+            RunningApp.ShowOther();
+            return false;
+        }
+        // 0.3.0까지는 이 신호를 모른다. 막 끝나는 중일 수도 있어 잠깐 기다려 본다
+        while (!System.Threading.SpinWait.SpinUntil(() => !OlderIsRunning(), 3000))
+        {
+            var answer = MessageBox.Show(
+                "예전 버전의 Hotzone Converter가 켜져 있습니다. 둘 다 켜 두면 메뉴가 두 번 뜹니다.\n\n"
+                + "화면 오른쪽 아래 트레이에서 예전 아이콘을 우클릭해 [종료]를 누른 뒤 [확인]을 누르세요.",
+                "Hotzone Converter", MessageBoxButton.OKCancel, MessageBoxImage.Information);
+            if (answer != MessageBoxResult.OK) return false;
+        }
+        return true;
+    }
+
+    private static bool OlderIsRunning()
+    {
+        System.Threading.Thread.Sleep(100);
+        using var me = System.Diagnostics.Process.GetCurrentProcess();
+        var found = false;
+        foreach (var other in System.Diagnostics.Process.GetProcessesByName(me.ProcessName))
+            using (other) found |= other.Id != me.Id && other.SessionId == me.SessionId;
+        return found;
+    }
+
+    /// <summary>설치 프로그램이 끝내 달라고 했을 때. 그사이 변환이 시작됐으면 끝내지 않는다.</summary>
+    private bool QuitForSetup()
+    {
+        if (_running!.IsBusy) return false;
+        Log.Info("설치 프로그램이 끝내 달라고 해서 종료");
+        Dispatcher.BeginInvoke(() => Shutdown());
+        return true;
     }
 
     private void ApplySettings(AppSettings settings)
@@ -121,6 +174,7 @@ public partial class App : Application
         var job = new JobRecord { Glyph = PanelArt.Glyph(target), Action = action, Detail = detail };
         _history!.Add(job);
         _toasts!.Add(job);
+        using var working = _running!.Working(); // 설치 프로그램은 변환이 끝나기를 기다린다
         // Progress<T>는 만든 스레드(UI)로 돌아와 보고하므로 카드를 바로 고칠 수 있다
         var progress = new Progress<double>(job.Report);
 
@@ -230,6 +284,7 @@ public partial class App : Application
         _hook?.Dispose();
         if (_tray is not null) _tray.Visible = false;
         _tray?.Dispose();
+        _running?.Dispose();
         base.OnExit(e);
     }
 }
