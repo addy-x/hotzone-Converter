@@ -3,14 +3,12 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
-using Hotzone.Core;
 
 namespace Hotzone.App;
 
 /// <summary>원판·가운데 원·피자 칸 그리기. 패널과 환경설정의 테마 미리보기가 같은 그림을 쓴다.</summary>
 public static class PanelArt
 {
-    public static readonly FontFamily IconFont = new("Segoe Fluent Icons, Segoe MDL2 Assets");
     private static readonly FontFamily TextFont = new("Segoe UI Variable Display, Segoe UI, Malgun Gothic");
 
     /// <summary>원판 + 위쪽 광택. 열림 애니메이션용 ScaleTransform이 붙어 있다.</summary>
@@ -42,14 +40,14 @@ public static class PanelArt
     };
 
     /// <summary>피자 칸 하나의 부품. 드래그가 올라오면 칸 전체가 강조된다.</summary>
-    public sealed record SectorParts(Grid Root, Shape Slice, IReadOnlyList<TextBlock> Texts, ScaleTransform Scale)
+    public sealed record SectorParts(Grid Root, Shape Slice, IconView Icon, IReadOnlyList<TextBlock> Texts, ScaleTransform Scale)
     {
         public void Highlight(PanelTheme theme, bool on)
         {
             Slice.Fill = on ? theme.Hover : Brushes.Transparent;
-            Texts[0].Foreground = on ? theme.HoverText : theme.Glyph;
-            Texts[1].Foreground = on ? theme.HoverText : theme.Label;
-            if (Texts.Count > 2) Texts[2].Foreground = on ? theme.HoverText : theme.Caption;
+            Icon.Foreground = on ? theme.HoverText : theme.Glyph;
+            Texts[0].Foreground = on ? theme.HoverText : theme.Label;
+            if (Texts.Count > 1) Texts[1].Foreground = on ? theme.HoverText : theme.Caption;
         }
     }
 
@@ -78,9 +76,9 @@ public static class PanelArt
         geometry.Freeze();
         var slice = new System.Windows.Shapes.Path { Data = geometry, Fill = Brushes.Transparent, Stroke = theme.Guide, StrokeThickness = 1 };
 
+        var icon = new IconView(tile.Target, 22 * fontScale) { Foreground = theme.Glyph, HorizontalAlignment = HorizontalAlignment.Center };
         var texts = new List<TextBlock>
         {
-            new() { Text = Glyph(tile.Target), FontFamily = IconFont, FontSize = 18 * fontScale, Foreground = theme.Glyph, HorizontalAlignment = HorizontalAlignment.Center },
             new()
             {
                 Text = tile.Label, FontFamily = TextFont, FontSize = 13 * fontScale, FontWeight = FontWeights.SemiBold,
@@ -89,10 +87,10 @@ public static class PanelArt
         };
         if (tile.Caption is not null)
             texts.Add(new TextBlock { Text = tile.Caption, FontFamily = TextFont, FontSize = 9.5 * fontScale, Foreground = theme.Caption, HorizontalAlignment = HorizontalAlignment.Center });
-        var stack = new StackPanel();
+        var stack = new StackPanel { Children = { icon } };
         foreach (var t in texts) stack.Children.Add(t);
 
-        // 글자는 칸의 가운데에
+        // 그림과 글자는 칸의 가운데에
         stack.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var middle = On((inner + ringOuter) / 2, (start + end) / 2);
         Canvas.SetLeft(stack, middle.X - stack.DesiredSize.Width / 2);
@@ -107,23 +105,6 @@ public static class PanelArt
             RenderTransform = new TransformGroup { Children = { scale, new TranslateTransform() } },
             Children = { slice, labels },
         };
-        return new SectorParts(root, slice, texts, scale);
+        return new SectorParts(root, slice, icon, texts, scale);
     }
-
-    /// <summary>버블 아이콘 (Segoe Fluent Icons / MDL2 코드포인트).</summary>
-    public static string Glyph(string target) => target switch
-    {
-        PanelController.ZipTile => "",     // Package
-        PanelController.UnzipTile => "",   // Folder
-        PanelController.MergeTile => "",   // Copy
-        PanelController.SplitTile => "",   // Cut
-        PanelController.ShrinkTile => "",  // BackToWindow (줄이기 화살표)
-        PanelController.TransformGroup or "rotate_right" or "rotate_left" or "rotate_180" => "", // Rotate
-        "flip_horizontal" or "flip_vertical" => "",  // Switch
-        "pdf" or "txt" => "",              // Document
-        "mp4" => "",                       // Video
-        "mp3" or "wav" or "m4a" => "",     // Audio
-        _ when Formats.IsImage(target) || target == "ico" => "", // Photo
-        _ => "",                           // Page
-    };
 }

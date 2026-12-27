@@ -118,7 +118,7 @@ public partial class App : Application
     {
         var action = ActionName(target);
         var detail = files.Count == 1 ? Path.GetFileName(files[0]) : $"{Path.GetFileName(files[0])} 외 {files.Count - 1}개";
-        var job = new JobRecord { Glyph = PanelArt.Glyph(target), Action = action, Detail = detail };
+        var job = new JobRecord { Glyph = target, Action = action, Detail = detail };
         _history!.Add(job);
         _toasts!.Add(job);
         // Progress<T>는 만든 스레드(UI)로 돌아와 보고하므로 카드를 바로 고칠 수 있다

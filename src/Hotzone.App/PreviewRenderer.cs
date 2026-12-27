@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -17,6 +18,7 @@ internal static class PreviewRenderer
             Save(Panel(PanelTheme.Get(kind)), Path.Combine(dir, $"panel_{kind}.png"));
             Save(Toasts(kind), Path.Combine(dir, $"toast_{kind}.png"));
             Save(Wedge(kind), Path.Combine(dir, $"wedge_{kind}.png"));
+            Save(Icons(PanelTheme.Get(kind)), Path.Combine(dir, $"icons_{kind}.png"));
         }
 
         Save(new Image { Source = TrayIcon.ImageSource, Width = 256, Height = 256 }, Path.Combine(dir, "icon.png"));
@@ -39,12 +41,12 @@ internal static class PreviewRenderer
     /// <summary>진행 중(진행률 있음·없음) / 완료 / 실패 예시.</summary>
     private static List<JobRecord> SampleJobs()
     {
-        var failed = new JobRecord { Glyph = PanelArt.Glyph(PanelController.ZipTile), Action = "ZIP 압축", Detail = "사진 모음", Started = DateTime.Now.AddMinutes(-12) };
+        var failed = new JobRecord { Glyph = PanelController.ZipTile, Action = "ZIP 압축", Detail = "사진 모음", Started = DateTime.Now.AddMinutes(-12) };
         failed.Fail("다른 프로그램이 파일을 사용 중입니다.");
-        var done = new JobRecord { Glyph = PanelArt.Glyph("jpeg"), Action = "JPG 변환", Detail = "보고서.pdf", Started = DateTime.Now.AddMinutes(-3) };
+        var done = new JobRecord { Glyph = "jpeg", Action = "JPG 변환", Detail = "보고서.pdf", Started = DateTime.Now.AddMinutes(-3) };
         done.Complete([@"C:\보고서\보고서_01.jpg"]);
-        var flowing = new JobRecord { Glyph = PanelArt.Glyph("png"), Action = "PNG 변환", Detail = "스크린샷 외 4개" };
-        var running = new JobRecord { Glyph = PanelArt.Glyph("mp4"), Action = "MP4 변환", Detail = "여행 영상.mov" };
+        var flowing = new JobRecord { Glyph = "png", Action = "PNG 변환", Detail = "스크린샷 외 4개" };
+        var running = new JobRecord { Glyph = "mp4", Action = "MP4 변환", Detail = "여행 영상.mov" };
         running.Report(0.42);
         return [failed, done, flowing, running]; // 마지막이 맨 위에 온다
     }
@@ -112,6 +114,21 @@ internal static class PreviewRenderer
                 new Point(0, 0), new Point(1, 1)),
             Child = panel.PreviewWedge(),
         };
+    }
+
+    /// <summary>칸·화면 그림 전부 (보통 / 커서를 올린 색). 고대비 모드에서 뽑으면 고대비 모습이 나온다.</summary>
+    private static FrameworkElement Icons(PanelTheme theme)
+    {
+        var dark = theme.Label == Brushes.White;
+        var grid = new UniformGrid { Columns = 8, Background = new SolidColorBrush(dark ? Color.FromRgb(0x26, 0x27, 0x2C) : Color.FromRgb(0xF0, 0xF1, 0xF6)) };
+        foreach (var key in IconArt.Keys)
+        {
+            var pair = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
+            pair.Children.Add(new IconView(key, 22) { Foreground = theme.Glyph, Margin = new Thickness(6) });
+            pair.Children.Add(new Border { Background = theme.Hover, CornerRadius = new CornerRadius(8), Child = new IconView(key, 22) { Foreground = theme.HoverText, Margin = new Thickness(6) } });
+            grid.Children.Add(new StackPanel { Margin = new Thickness(8), Children = { pair, new TextBlock { Text = key, FontSize = 10, Foreground = theme.Label, HorizontalAlignment = HorizontalAlignment.Center } } });
+        }
+        return grid;
     }
 
     private static void Save(FrameworkElement element, string path)

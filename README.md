@@ -14,7 +14,7 @@ Windows용 로컬 파일 변환 유틸리티. 탐색기에서 파일을 끌다�
 
 1. [Releases](https://github.com/DongkyuSeoOssData/hotzone-Converter/releases)에서 `HotzoneConverter-win-x64.zip`을 받습니다. ([최신 버전 바로 받기](https://github.com/DongkyuSeoOssData/hotzone-Converter/releases/latest/download/HotzoneConverter-win-x64.zip))
 2. `C:\Tools\HotzoneConverter`처럼 **계속 둘 폴더**에 압축을 풉니다. (다운로드 폴더나 바탕 화면처럼 정리하다 지울 수 있는 곳은 피하세요)
-3. 그 안의 `HotzoneConverter.exe`를 실행합니다. 트레이에 파란 ⇄ 아이콘이 뜨면 동작 중입니다.
+3. 그 안의 `HotzoneConverter.exe`를 실행합니다. 트레이에 한 조각만 주황인 파란 원판 아이콘이 뜨면 동작 중입니다.
 
 - 처음 실행할 때 "Windows의 PC 보호"(SmartScreen) 창이 뜨면 **추가 정보 → 실행**을 누릅니다. 코드 서명을 하지 않은 앱이라 뜨는 경고입니다.
 - 처음 실행하면 **Windows 시작 시 자동 실행**에 등록됩니다. 환경설정 → 일반에서 끌 수 있습니다. 폴더를 옮기면 옮긴 곳에서 한 번 실행할 때 등록 경로가 자동으로 바뀝니다.
