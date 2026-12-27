@@ -43,7 +43,8 @@ internal sealed class RunningApps(string folder) : IDisposable
             if (knows && _quit is null && EventWaitHandle.TryOpenExisting(AppSignals.Quit, out _quit)) _quit.Set();
             var busy = IsSet(AppSignals.Busy) || paths.Exists(p => !IsApp(p));
             if (busy) idleSince = Stopwatch.GetTimestamp();
-            if (busy ? Stopwatch.GetElapsedTime(started) > converting : Stopwatch.GetElapsedTime(idleSince) > closing)
+            var limit = knows ? closing : TimeSpan.FromSeconds(3); // 신호를 모르는 앱은 막 끝나는 중이 아니면 기다려도 소용없다
+            if (busy ? Stopwatch.GetElapsedTime(started) > converting : Stopwatch.GetElapsedTime(idleSince) > limit)
             {
                 Release();
                 return busy ? Blocker.Converting : knows ? Blocker.Stuck : Blocker.Older;

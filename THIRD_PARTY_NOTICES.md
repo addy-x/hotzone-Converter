@@ -1,7 +1,7 @@
 # 오픈소스 라이선스 고지
 
 Hotzone Converter 자체는 [MIT 라이선스](LICENSE)(© 2026 ADER)로 배포합니다. 이 앱은 아래 오픈소스 소프트웨어를 사용하며, 각 소프트웨어의 저작권은 원저작자에게 있고 각자의 라이선스를 따릅니다.
-배포 파일(`HotzoneConverter-win-x64.zip`)에는 이 문서와 `licenses\` 폴더의 라이선스 전문이 함께 들어 있습니다.
+배포 파일(`HotzoneConverter-win-x64.zip`, `Hotzone-Converter-Setup.zip`)에는 이 문서와 `licenses\` 폴더의 라이선스 전문이 함께 들어 있습니다. 설치 파일로 설치하면 앱 폴더에 풀려 있습니다.
 
 > 이 문서는 법률 자문이 아닙니다. 유료 판매나 기업 배포 전에는 전문가 검토를 받으세요.
 
@@ -14,7 +14,7 @@ Hotzone Converter 자체는 [MIT 라이선스](LICENSE)(© 2026 ADER)로 배포�
 | NetVips | 3.2.0 | MIT | .NET 바인딩 | https://github.com/kleisauke/net-vips |
 | PDFium (PDFiumCore) | 157.0.8100 | Apache-2.0 (PDFium 본체는 BSD-3-Clause·Apache-2.0) | 별도 DLL로 동적 로드 | https://github.com/Dtronix/PDFiumCore · https://pdfium.googlesource.com/pdfium |
 | PDFsharp | **6.2.4 (고정)** | MIT | 라이브러리 | https://github.com/empira/PDFsharp |
-| .NET 런타임 (self-contained 배포 시) | 8.0 | MIT | 런타임 | https://github.com/dotnet/runtime |
+| .NET 런타임 (앱, 설치·제거 프로그램) | 8.0 | MIT | 런타임 | https://github.com/dotnet/runtime |
 
 빌드할 때만 쓰고 배포하지 않는 것: Microsoft.Windows.CsWin32 (MIT), xUnit (Apache-2.0).
 

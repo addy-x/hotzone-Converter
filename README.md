@@ -12,38 +12,52 @@ Windows용 로컬 파일 변환 유틸리티. 탐색기에서 파일을 끌다�
 
 ### 설치
 
-1. [Releases](https://github.com/DongkyuSeoOssData/hotzone-Converter/releases)에서 `HotzoneConverter-win-x64.zip`을 받습니다. ([최신 버전 바로 받기](https://github.com/DongkyuSeoOssData/hotzone-Converter/releases/latest/download/HotzoneConverter-win-x64.zip))
-2. `C:\Tools\HotzoneConverter`처럼 **계속 둘 폴더**에 압축을 풉니다. (다운로드 폴더나 바탕 화면처럼 정리하다 지울 수 있는 곳은 피하세요)
-3. 그 안의 `HotzoneConverter.exe`를 실행합니다. 트레이에 한 조각만 주황인 파란 원판 아이콘이 뜨면 동작 중입니다.
+1. [Releases](https://github.com/addy-x/hotzone-converter/releases/latest)에서 `Hotzone-Converter-Setup.zip`을 받아 압축을 풉니다. ([최신 버전 바로 받기](https://github.com/addy-x/hotzone-converter/releases/latest/download/Hotzone-Converter-Setup.zip))
+2. `Hotzone-Converter-Setup.exe`를 실행하고 **확인**을 누릅니다. 관리자 권한은 필요 없습니다.
+3. 끝나면 **예**를 눌러 켭니다. 트레이에 한 조각만 주황인 파란 원판 아이콘이 뜨면 동작 중입니다. 다음부터는 시작 메뉴에서 `Hotzone Converter`로 찾습니다.
 
 - 처음 실행할 때 "Windows의 PC 보호"(SmartScreen) 창이 뜨면 **추가 정보 → 실행**을 누릅니다. 코드 서명을 하지 않은 앱이라 뜨는 경고입니다.
-- 처음 실행하면 **Windows 시작 시 자동 실행**에 등록됩니다. 환경설정 → 일반에서 끌 수 있습니다. 폴더를 옮기면 옮긴 곳에서 한 번 실행할 때 등록 경로가 자동으로 바뀝니다.
+- 내 계정의 `%LOCALAPPDATA%\Programs\Hotzone Converter`에 설치됩니다.
+- 앱을 처음 켜면 **Windows 시작 시 자동 실행**에 등록됩니다. 환경설정 → 일반에서 끌 수 있습니다.
 - 영상 MP4·오디오 M4A 변환은 Windows 미디어 기능을 씁니다. Windows N 에디션은 [미디어 기능 팩](https://support.microsoft.com/ko-kr/topic/media-feature-pack-list-for-windows-n-editions-c1c6fffa-d052-8338-7a79-a4bb980a700a)을 설치하세요.
 
-> **exe만 따로 꺼내면 동작하지 않습니다.** 옆의 DLL들, `tools\ffmpeg\`(영상·오디오 변환), `licenses\`가 같은 폴더에 있어야 합니다. 바탕 화면에서 실행하고 싶으면 exe를 우클릭해 **바로 가기**를 만드세요.
->
-> 파이썬 앱처럼 exe 하나로 묶지 않은 이유: 이미지 처리(libvips)와 FFmpeg가 LGPL 라이선스라서, 사용자가 그 부분을 다른 빌드로 바꿔 끼울 수 있게 폴더로 배포합니다.
+> 설치한 폴더 안의 DLL과 `tools\ffmpeg\ffmpeg.exe`는 풀린 채로 있습니다. 이미지 처리(libvips)와 FFmpeg가 LGPL 라이선스라서, 사용자가 그 부분을 다른 빌드로 바꿔 끼울 수 있게 하나로 묶지 않습니다.
 
 ### 업데이트
 
+새 `Hotzone-Converter-Setup.exe`를 실행하면 됩니다. 앱을 먼저 끌 필요가 없습니다.
+
+- 변환하는 중이면 끝날 때까지 기다립니다. 강제로 끄지 않습니다.
+- 켜져 있었으면 새 버전으로 다시 켭니다. 설정, 작업 기록, 자동 실행은 쓰던 그대로입니다.
+- 바꾸지 못하면 쓰던 버전이 그대로 남습니다. 까닭은 `%LOCALAPPDATA%\HotzoneConverter\setup.log`에 있습니다.
+- 앱 폴더에 직접 넣은 파일은 남겨 둡니다. 바꿔 끼운 DLL이나 FFmpeg는 새 버전의 것으로 돌아가고, 쓰던 파일은 앱 폴더의 `replaced-files\`에 옮겨 둡니다.
+
+지금 버전은 환경설정 왼쪽 아래에서 볼 수 있습니다.
+
+### 압축을 풀어 쓰던 분 (0.3.0까지)
+
 1. 트레이 아이콘 우클릭 → **종료**
-2. 새 zip을 **같은 폴더에 덮어** 풉니다
-3. `HotzoneConverter.exe`를 다시 실행합니다
+2. 위의 **설치**대로 설치합니다. 설정과 작업 기록이 그대로 이어지고, 자동 실행도 설치한 쪽으로 옮겨집니다.
+3. 새 앱이 잘 되면 예전 폴더(예: `C:\Tools\HotzoneConverter`)를 지웁니다. 설치 프로그램은 이 폴더를 지우지 않습니다.
 
-설정과 작업 기록은 앱 폴더 밖(`%APPDATA%`, `%LOCALAPPDATA%`)에 있어 그대로 유지됩니다. 지금 버전은 환경설정 왼쪽 아래에서 볼 수 있습니다.
+예전 버전과 새 버전을 함께 켜면 메뉴가 두 번 뜹니다. 바탕 화면이나 작업 표시줄의 바로 가기가 예전 폴더를 가리키면 새로 만드세요.
 
-> 앱을 **두 개 동시에** 켜면 스페이스를 누를 때 패널이 두 번 뜹니다. 새 버전을 켜기 전에 이전 것을 꼭 종료하세요.
+### 설치하지 않고 쓰기
+
+`HotzoneConverter-win-x64.zip`을 `C:\Tools\HotzoneConverter`처럼 **계속 둘 폴더**에 풀고 `HotzoneConverter.exe`를 실행합니다. exe만 따로 꺼내면 동작하지 않습니다. 업데이트할 때는 앱을 종료하고 새 zip을 같은 폴더에 덮어 풉니다.
 
 ### 제거
 
-1. 환경설정 → 일반 → **Windows 시작 시 자동 실행**을 끕니다 (시작 프로그램 등록이 지워짐)
-2. 트레이 아이콘 우클릭 → **종료**
-3. 앱 폴더(예: `C:\Tools\HotzoneConverter`)를 지웁니다
-4. 설정·기록까지 지우려면 아래 두 폴더도 지웁니다
-   - `%APPDATA%\HotzoneConverter` (설정)
-   - `%LOCALAPPDATA%\HotzoneConverter` (작업 기록, 로그, 개발용 FFmpeg)
+Windows 설정 → 앱 → 설치된 앱에서 **Hotzone Converter**를 제거합니다. 설정과 기록은 남습니다. 그것까지 지우려면 아래 두 폴더를 지웁니다.
 
-자동 실행을 끄지 않고 폴더부터 지웠다면, 작업 관리자 → 시작 앱에서 "HotzoneConverter"를 사용 안 함으로 바꾸면 됩니다.
+- `%APPDATA%\HotzoneConverter` (설정)
+- `%LOCALAPPDATA%\HotzoneConverter` (작업 기록, 로그, 개발용 FFmpeg)
+
+설치하지 않고 썼다면 환경설정에서 **Windows 시작 시 자동 실행**을 끄고, 앱을 종료한 뒤 폴더를 지웁니다. 끄지 않고 폴더부터 지웠다면 작업 관리자 → 시작 앱에서 "HotzoneConverter"를 사용 안 함으로 바꾸면 됩니다.
+
+### 조용한 설치
+
+`Hotzone-Converter-Setup.exe /S`는 묻지 않고 설치합니다. [Peddy](https://github.com/addy-x/peddy) 같은 다른 프로그램이 업데이트할 때 씁니다. 종료 코드는 0 성공, 2 앱이 켜져 있어 못 함(변환이 7분 넘게 이어지거나 0.3.0 이하가 켜져 있음), 1 그 밖의 실패입니다. 0이 아니면 쓰던 버전이 그대로 있습니다.
 
 ## 사용법
 
@@ -74,7 +88,7 @@ Windows용 로컬 파일 변환 유틸리티. 탐색기에서 파일을 끌다�
 
 ## 명령줄 (hzc)
 
-앱 폴더의 `hzc.exe`로 드래그 없이 같은 변환을 할 수 있습니다. 결과 규칙(원본 옆 새 파일, 이름 충돌 시 번호)도 같습니다.
+앱 폴더의 `hzc.exe`로 드래그 없이 같은 변환을 할 수 있습니다. 결과 규칙(원본 옆 새 파일, 이름 충돌 시 번호)도 같습니다. 설치했다면 `%LOCALAPPDATA%\Programs\Hotzone Converter\hzc.exe`에 있습니다.
 
 ```
 hzc actions 사진.heic                 할 수 있는 변환·도구 보기
@@ -87,10 +101,10 @@ hzc zip 보고서 폴더                    ZIP 압축
 `hzc help`로 전체 명령을, `--json`으로 기계가 읽기 쉬운 결과를 볼 수 있습니다. 종료 코드는 0 성공, 1 일부 실패, 2 잘못된 사용법입니다.
 ### Claude Code에서 쓰기
 
-Claude Code에게 "이 PNG들 WebP로 바꿔줘", "PDF 합쳐줘"처럼 말로 맡길 수 있습니다. 앱 폴더에서 한 번만 실행하세요.
+Claude Code에게 "이 PNG들 WebP로 바꿔줘", "PDF 합쳐줘"처럼 말로 맡길 수 있습니다. PowerShell에서 한 번만 실행하세요.
 
-```
-hzc install-skill
+```powershell
+& "$env:LOCALAPPDATA\Programs\Hotzone Converter\hzc.exe" install-skill
 ```
 
 스킬이 `%USERPROFILE%\.claude\skills\hotzone-convert`에 설치되고, 이후 Claude Code가 파일 변환 요청에 `hzc`를 씁니다. 앱을 업데이트한 뒤 다시 실행하면 스킬도 새 버전으로 바뀝니다.
@@ -114,7 +128,8 @@ hzc install-skill
 | 증상 | 확인할 것 |
 |---|---|
 | 스페이스를 눌러도 메뉴가 안 뜸 | 탐색기·바탕 화면에서 **끄는 중에** 눌렀는지 (다른 앱 위에서는 일부러 반응하지 않음). 관리자 권한으로 연 탐색기에서 끌면 동작하지 않습니다 |
-| 메뉴가 두 번 뜸 | 앱이 두 개 켜져 있음. 작업 관리자에서 HotzoneConverter를 하나만 남기세요 |
+| 메뉴가 두 번 뜸 | 0.3.0 이하가 함께 켜져 있음. 트레이에서 예전 아이콘을 우클릭해 종료하세요 |
+| 설치나 업데이트를 못 함 | 앱 폴더를 열어 둔 터미널이 있으면 닫고 다시. 자세한 까닭은 `%LOCALAPPDATA%\HotzoneConverter\setup.log` |
 | 영상·오디오 칸이 없음 | 앱 폴더에 `tools\ffmpeg\ffmpeg.exe`가 있는지 |
 | MP4·M4A 변환 실패 | Windows N 에디션이면 미디어 기능 팩 설치 |
 | 변환이 실패함 | 알림 창이나 환경설정 → 작업 기록의 **로그 보기** |
@@ -139,12 +154,13 @@ dotnet test
 dotnet run --project src/Hotzone.App
 ```
 
-영상·오디오 변환을 개발 중에 쓰려면 FFmpeg LGPL 빌드의 `ffmpeg.exe`를 `%LOCALAPPDATA%\HotzoneConverter\ffmpeg\`에 둡니다. 배포 파일에는 `tools\ffmpeg\`에 함께 들어갑니다 ([scripts/publish.ps1](scripts/publish.ps1)).
+영상·오디오 변환을 개발 중에 쓰려면 FFmpeg LGPL 빌드의 `ffmpeg.exe`를 `%LOCALAPPDATA%\HotzoneConverter\ffmpeg\`에 둡니다. 배포 파일에는 `tools\ffmpeg\`에 함께 들어갑니다. `scripts\publish.ps1`이 시험을 돌리고 설치 파일과 zip을 `dist\`에 만듭니다.
 
 ```
 src/
   Hotzone.App/          WPF 트레이 앱: 원형 패널, 핫존, 알림 창, 환경설정, 작업 기록
   Hotzone.Interop/      CsWin32: 저수준 마우스·키보드 훅(InputHook), 창 위치·스타일
+  Hotzone.Setup/        설치·제거 프로그램 (앱 폴더 바꾸기와 되돌리기는 AppFolder.cs)
   Hotzone.Core/         형식 판별, [Converts] 간선 + 2단계 체인 레지스트리, OutputWriter, ConversionQueue
   Hotzone.Converters/   NetVips(이미지), PDFium(PDF), PDFsharp(PDF 만들기), FFmpeg(영상·오디오), ZIP, Office
 tests/
@@ -164,6 +180,8 @@ public sealed class PdfRenderConverter : IConverter { ... }
 
 버전마다 바뀐 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
+- [0.4.0에서 달라진 점](CHANGELOG.md#-040에서-달라진-점)
+- [0.3.0에서 달라진 점](CHANGELOG.md#-030에서-달라진-점)
 - [0.2.0에서 달라진 점](CHANGELOG.md#-020에서-달라진-점)
 - [0.1.1에서 달라진 점](CHANGELOG.md#-011에서-달라진-점)
 - [0.1.0에서 달라진 점](CHANGELOG.md#-010에서-달라진-점)

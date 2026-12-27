@@ -16,15 +16,19 @@ description: Hotzone Converter의 명령줄 도구 hzc로 로컬 파일을 변�
 이 순서로 찾고, 처음 찾은 것을 이후 명령에 그대로 쓴다.
 
 1. `PATH`에 있는 `hzc` (`where hzc` / `Get-Command hzc`)
-2. 시작 프로그램에 등록된 앱 위치 옆의 `hzc.exe`:
+2. 설치한 앱의 `hzc.exe` (0.4.0부터):
+   ```powershell
+   Join-Path (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Hotzone Converter' -ErrorAction SilentlyContinue).InstallLocation hzc.exe
+   ```
+3. 시작 프로그램에 등록된 앱 위치 옆의 `hzc.exe` (압축을 풀어 쓰는 경우):
    ```powershell
    $exe = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run).HotzoneConverter -replace '"',''
    Join-Path (Split-Path $exe) hzc.exe
    ```
-3. 흔한 설치 위치: `C:\Tools\HotzoneConverter\hzc.exe`
-4. 이 저장소 안에서 작업 중이면: `dotnet run --project src/Hotzone.Cli --` (빌드에 시간이 걸리므로 여러 번 쓸 거면 `dotnet build src/Hotzone.Cli -c Release` 후 `src/Hotzone.Cli/bin/Release/net8.0/hzc` 사용)
+4. 흔한 위치: `C:\Tools\HotzoneConverter\hzc.exe`
+5. 이 저장소 안에서 작업 중이면: `dotnet run --project src/Hotzone.Cli --` (빌드에 시간이 걸리므로 여러 번 쓸 거면 `dotnet build src/Hotzone.Cli -c Release` 후 `src/Hotzone.Cli/bin/Release/net8.0/hzc` 사용)
 
-못 찾으면 사용자에게 [Releases](https://github.com/DongkyuSeoOssData/hotzone-Converter/releases/latest)에서 0.3.0 이상을 받아 설치하라고 안내하고 멈춘다. 0.2.0 이하에는 `hzc.exe`가 없다. 앱 폴더는 있는데 `hzc.exe`만 없으면 구버전이니 업데이트를 안내한다.
+못 찾으면 사용자에게 [Releases](https://github.com/addy-x/hotzone-converter/releases/latest)에서 0.3.0 이상을 받아 설치하라고 안내하고 멈춘다. 0.2.0 이하에는 `hzc.exe`가 없다. 앱 폴더는 있는데 `hzc.exe`만 없으면 구버전이니 업데이트를 안내한다.
 
 ## 2. 작업 순서
 
@@ -85,7 +89,7 @@ description: Hotzone Converter의 명령줄 도구 hzc로 로컬 파일을 변�
 | 메시지·상황 | 원인과 안내 |
 |---|---|
 | `변환 경로가 없습니다` | 지원하지 않는 조합. `hzc actions`로 가능한 형식을 보여 준다 |
-| 영상·오디오 형식이 `actions`에 없음, `FFmpeg를 찾을 수 없습니다` | 앱 폴더의 `tools\ffmpeg\ffmpeg.exe`가 없음. 앱 zip을 다시 풀도록 안내 |
+| 영상·오디오 형식이 `actions`에 없음, `FFmpeg를 찾을 수 없습니다` | 앱 폴더의 `tools\ffmpeg\ffmpeg.exe`가 없음. 앱을 다시 설치하도록 안내 |
 | 문서(docx·xlsx·pptx) → PDF가 `actions`에 없음 | Microsoft Office나 LibreOffice가 없음 (`hzc check`로 확인) |
 | MP4·M4A 변환 실패 | Windows N 에디션이면 미디어 기능 팩 필요 |
 | HEIC 변환 실패 | 이 PC에 HEIC 디코더가 없음. 사용자에게 알리고 다른 방법을 제안 |

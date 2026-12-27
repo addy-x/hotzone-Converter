@@ -279,7 +279,7 @@ public record ConversionRequest(
 | 오피스 문서 (1순위) | MS Office COM (`ExportAsFixedFormat`, `Slide.Export`) | 설치 감지 시 사용, 폰트·레이아웃 원본 그대로 |
 | 오피스 문서 (대체) | LibreOffice headless | Office 없고 LibreOffice 설치 시에만 활성화 (번들 X) |
 | 알림 | 직접 그린 WPF 알림 창 (`ToastHost`) | 위치 지정·실시간 진행률 때문에 Windows 토스트 대신 |
-| 설치 | 지금은 self-contained 폴더 zip (`scripts/publish.ps1`). MSIX 또는 Inno Setup은 나중에 | LGPL 라이브러리 교체 가능성을 위해 단일 exe로 묶지 않음. 시작 프로그램 등록은 앱이 직접 (HKCU Run) |
+| 설치 | 사용자 계정용 설치 파일(`src/Hotzone.Setup`, 0.4.0부터)과 self-contained 폴더 zip (`scripts/publish.ps1`) | LGPL 라이브러리 교체 가능성을 위해 앱은 폴더에 풀어 둠. 폴더 이름만 바꿔 업데이트하고 실패하면 되돌림. 시작 프로그램 등록은 앱이 직접 (HKCU Run) |
 
 **라이선스 주의**: Ghostscript(AGPL)는 피한다. FFmpeg은 GPL 컴포넌트 없는 LGPL 빌드로.
 
