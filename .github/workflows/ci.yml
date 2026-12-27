@@ -60,4 +60,5 @@ jobs:
           if-no-files-found: warn
           path: |
             dist/Hotzone-Converter-Setup.zip
+            dist/HotzoneConverter-win-x64.zip
             dist/preview/
