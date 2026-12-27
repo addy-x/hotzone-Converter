@@ -2,9 +2,25 @@
 
 Windows용 로컬 파일 변환 유틸리티. 탐색기에서 파일을 끌다가 **스페이스바를 한 번** 누르면 커서 주변에 원형 메뉴가 펼쳐지고, 원하는 형식 위에 놓으면 원본 옆에 새 파일이 생깁니다.
 
+**[⬇ 설치 파일 내려받기 (Hotzone-Converter-Setup.zip)](https://github.com/addy-x/hotzone-converter/releases/latest/download/Hotzone-Converter-Setup.zip)** · [버전 기록](#버전-기록)
+
+![파일을 끌면서 스페이스바를 누르면 나오는 원형 메뉴. 왼쪽은 글라스 라이트, 오른쪽은 글라스 다크이고 커서를 올린 PNG 칸이 주황색](docs/images/menu.png)
+
 - 모든 처리는 내 PC 안에서만 합니다 (네트워크 전송 없음)
 - 원본은 절대 수정하지 않습니다 (항상 새 파일)
-- 설계 문서: [docs/design.md](docs/design.md)
+- 이미지, PDF, 영상, 오디오, Office 문서, ZIP을 다룹니다 ([지원 변환](#지원-변환))
+
+## 목차
+
+1. [설치 · 업데이트 · 제거](#설치--업데이트--제거)
+2. [사용법](#사용법)
+3. [지원 변환](#지원-변환)
+4. [명령줄 (hzc)](#명령줄-hzc)과 [Claude Code에서 쓰기](#claude-code에서-쓰기)
+5. [환경설정](#환경설정)
+6. [문제가 생기면](#문제가-생기면)
+7. [버전 기록](#버전-기록)
+8. [라이선스](#라이선스)
+9. [개발](#개발)
 
 ## 설치 · 업데이트 · 제거
 
@@ -32,7 +48,7 @@ Windows용 로컬 파일 변환 유틸리티. 탐색기에서 파일을 끌다�
 - 바꾸지 못하면 쓰던 버전이 그대로 남습니다. 까닭은 `%LOCALAPPDATA%\HotzoneConverter\setup.log`에 있습니다.
 - 앱 폴더에 직접 넣은 파일은 남겨 둡니다. 바꿔 끼운 DLL이나 FFmpeg는 새 버전의 것으로 돌아가고, 쓰던 파일은 앱 폴더의 `replaced-files\`에 옮겨 둡니다.
 
-지금 버전은 환경설정 왼쪽 아래에서 볼 수 있습니다.
+지금 버전은 환경설정 왼쪽 아래에서 볼 수 있습니다. [Peddy](https://github.com/addy-x/peddy) 0.13.0 이상을 함께 쓰면 새 버전을 알려 주고, 누르면 업데이트까지 합니다.
 
 ### 압축을 풀어 쓰던 분 (0.3.0까지)
 
@@ -65,6 +81,8 @@ Windows 설정 → 앱 → 설치된 앱에서 **Hotzone Converter**를 제거�
 2. 끄는 중에 **스페이스바를 한 번** 누르면 커서 주변에 원형 메뉴가 펼쳐집니다. 한 번 더 누르면 닫힙니다.
 3. 원하는 칸 위에 놓으면 변환이 시작되고, 화면 구석의 알림 창에서 진행률을 볼 수 있습니다.
 4. 끝나면 알림 창의 **파일 열기 / 폴더 열기**로 결과를 바로 엽니다.
+
+![변환 중, 완료, 실패를 보여 주는 알림 창. 왼쪽은 라이트, 오른쪽은 다크](docs/images/toast.png)
 
 회전·반전은 **회전** 칸 위에 잠깐 머물면 메뉴가 목록으로 바뀌고, 그중 하나에 놓습니다. 커서를 가운데 파란 원(뒤로)으로 가져가면 원래 메뉴로 돌아갑니다.
 
@@ -99,6 +117,7 @@ hzc zip 보고서 폴더                    ZIP 압축
 ```
 
 `hzc help`로 전체 명령을, `--json`으로 기계가 읽기 쉬운 결과를 볼 수 있습니다. 종료 코드는 0 성공, 1 일부 실패, 2 잘못된 사용법입니다.
+
 ### Claude Code에서 쓰기
 
 Claude Code에게 "이 PNG들 WebP로 바꿔줘", "PDF 합쳐줘"처럼 말로 맡길 수 있습니다. PowerShell에서 한 번만 실행하세요.
@@ -136,6 +155,18 @@ Claude Code에게 "이 PNG들 WebP로 바꿔줘", "PDF 합쳐줘"처럼 말로 �
 
 로그는 트레이 우클릭 → **로그 폴더 열기**(`%LOCALAPPDATA%\HotzoneConverter\hotzone.log`)에서 볼 수 있습니다. 문제를 알려 주실 때 이 파일을 함께 보내 주세요.
 
+## 버전 기록
+
+최신 버전이 위에 있습니다. 버전을 누르면 [변경 기록](CHANGELOG.md)에서 바뀐 점 전체와 올릴 때 할 일을 볼 수 있습니다. 설치 파일은 [Releases](https://github.com/addy-x/hotzone-converter/releases)에 있고, 0.3.0까지는 압축을 풀어 쓰는 zip만 있습니다.
+
+| 버전 | 나온 날 | 바뀐 점 |
+|---|---|---|
+| [0.4.0](CHANGELOG.md#-040에서-달라진-점) | 2026-12-28 | 설치 파일로 설치·업데이트·제거, 원판 모양의 새 아이콘과 메뉴 그림, 앱이 하나만 켜짐 |
+| [0.3.0](CHANGELOG.md#-030에서-달라진-점) | 2026-11-18 | 명령줄 도구 `hzc`, Claude Code에게 말로 맡기는 변환 스킬 |
+| [0.2.0](CHANGELOG.md#-020에서-달라진-점) | 2026-11-01 | 이미지 회전·반전, 칸 전체를 고를 수 있는 원형 메뉴 |
+| [0.1.1](CHANGELOG.md#-011에서-달라진-점) | 2026-11-01 | 세로로 찍은 JPEG의 변환 실패, 잘못 판별되던 m4a, 깨지던 ZIP 한글 이름을 고침 |
+| [0.1.0](CHANGELOG.md#-010에서-달라진-점) | 2026-10-24 | 첫 버전. 원형 메뉴로 이미지·PDF·영상·오디오·ZIP·Office 변환, 알림 창과 작업 기록 |
+
 ## 라이선스
 
 - 함께 쓰는 오픈소스와 라이선스 전문: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
@@ -159,6 +190,7 @@ dotnet run --project src/Hotzone.App
 ```
 src/
   Hotzone.App/          WPF 트레이 앱: 원형 패널, 핫존, 알림 창, 환경설정, 작업 기록
+  Hotzone.Cli/          명령줄 도구 hzc
   Hotzone.Interop/      CsWin32: 저수준 마우스·키보드 훅(InputHook), 창 위치·스타일
   Hotzone.Setup/        설치·제거 프로그램 (앱 폴더 바꾸기와 되돌리기는 AppFolder.cs)
   Hotzone.Core/         형식 판별, [Converts] 간선 + 2단계 체인 레지스트리, OutputWriter, ConversionQueue
@@ -176,12 +208,4 @@ public sealed class PdfRenderConverter : IConverter { ... }
 
 개발용 명령: `HotzoneConverter.exe --render-preview <폴더>` (테마별 패널·알림·환경설정 화면을 PNG로 저장), `--make-icon <경로>` (앱 아이콘 다시 만들기)
 
-## 📜 변경 기록
-
-버전마다 바뀐 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
-
-- [0.4.0에서 달라진 점](CHANGELOG.md#-040에서-달라진-점)
-- [0.3.0에서 달라진 점](CHANGELOG.md#-030에서-달라진-점)
-- [0.2.0에서 달라진 점](CHANGELOG.md#-020에서-달라진-점)
-- [0.1.1에서 달라진 점](CHANGELOG.md#-011에서-달라진-점)
-- [0.1.0에서 달라진 점](CHANGELOG.md#-010에서-달라진-점)
+설계 문서는 [docs/design.md](docs/design.md)에 있습니다. 새 버전을 낼 때는 `Directory.Build.props`의 버전, CHANGELOG, 이 README의 버전 기록 표를 같은 버전으로 고칩니다. 이 README의 그림은 앱의 그리기 코드에 예시 값을 넣어 만든 것이라, 글꼴과 그림자가 실제 화면과 조금 다를 수 있습니다.
