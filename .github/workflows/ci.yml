@@ -15,3 +15,48 @@ jobs:
           dotnet-version: 8.0.x
       - run: dotnet build Hotzone.sln -c Release
       - run: dotnet test tests/Hotzone.Tests -c Release --no-build
+
+  # 설치 파일을 진짜로 만들고, 설치·업데이트·제거해 본다
+  setup:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: 0.3.0 받기 (LGPL FFmpeg를 꺼내고, 옮겨 오기 시험에도 쓴다)
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.3.0 --repo ${{ github.repository }} --pattern HotzoneConverter-win-x64.zip --dir $env:RUNNER_TEMP
+          $zip = "$env:RUNNER_TEMP\HotzoneConverter-win-x64.zip"
+          if ((Get-FileHash $zip).Hash -ne "2B4353A7129236230FC2307D4CDE151549A8AD7C136C9C391FD547B43F1A53BC") { throw "0.3.0 zip이 다릅니다" }
+          Expand-Archive $zip C:\Tools\HotzoneConverter
+          New-Item -ItemType Directory "$env:RUNNER_TEMP\ffmpeg" | Out-Null
+          Copy-Item C:\Tools\HotzoneConverter\tools\ffmpeg\ffmpeg.exe "$env:RUNNER_TEMP\ffmpeg"
+          Copy-Item C:\Tools\HotzoneConverter\licenses\FFmpeg-LICENSE.txt "$env:RUNNER_TEMP\ffmpeg\LICENSE.txt"
+      - name: 빌드
+        shell: powershell
+        run: scripts\publish.ps1 -FfmpegDir "$env:RUNNER_TEMP\ffmpeg"
+      - name: 화면 그림
+        shell: powershell
+        run: |
+          $p = Start-Process dist\HotzoneConverter\HotzoneConverter.exe "--render-preview `"$pwd\dist\preview`"" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "그림이 2분 안에 안 나옴" }
+          Get-ChildItem dist\preview | Select-Object Name, Length
+          if (-not (Test-Path dist\preview\icon.png)) { throw "그림이 없음" }
+      - name: 설치·업데이트·제거
+        shell: powershell
+        run: scripts\test-setup.ps1 -Old C:\Tools\HotzoneConverter
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hotzone-setup
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            dist/Hotzone-Converter-Setup.zip
+            dist/preview/

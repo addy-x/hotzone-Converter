@@ -98,7 +98,8 @@ Addy: "핫존컨버터도 뭔가 방법 없나 페디가 업데이트 가능하�
 5. **업데이트.** 같은 설치 파일을 `/S`로 다시 설치하면 됩니다.
    ```powershell
    $setup = (Resolve-Path dist\Hotzone-Converter-Setup.exe).Path; $app = "$env:LOCALAPPDATA\Programs\Hotzone Converter"
-   function Update { $p = Start-Process $setup /S -PassThru -Wait; "종료 코드 $($p.ExitCode)"; Get-Content "$env:LOCALAPPDATA\HotzoneConverter\setup.log" -Encoding UTF8 -Tail 4 }
+   # Start-Process -Wait는 다시 켜진 앱까지 기다려서 끝나지 않는다
+   function Update { $p = Start-Process $setup /S -PassThru; $null = $p.Handle; $p.WaitForExit(); "종료 코드 $($p.ExitCode)"; Get-Content "$env:LOCALAPPDATA\HotzoneConverter\setup.log" -Encoding UTF8 -Tail 4 }
    function Hold($file, $ms) { Start-Process powershell -WindowStyle Hidden "-Command `"`$f = [IO.File]::Open('$app\$file', 'Open', 'Read', 'Read'); Start-Sleep -Milliseconds $ms; `$f.Close()`""; Start-Sleep 1 }
    Update
    ```
