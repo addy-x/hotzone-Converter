@@ -266,7 +266,7 @@ public partial class PanelWindow : Window
     /// <summary>조각 안의 목록 한 줄: 아이콘 + 이름. 줄 전체가 드롭 대상이다.</summary>
     private Border CreateRow(PanelController.Tile tile, double width)
     {
-        var icon = new TextBlock { Text = PanelArt.Glyph(tile.Target), FontFamily = PanelArt.IconFont, FontSize = 15, Foreground = _theme.Glyph, Width = 24, VerticalAlignment = VerticalAlignment.Center };
+        var icon = new IconView(tile.Target, 20) { Foreground = _theme.Glyph, Margin = new Thickness(0, 0, 9, 0), VerticalAlignment = VerticalAlignment.Center };
         var label = new TextBlock { Text = tile.Label, FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = _theme.Label, VerticalAlignment = VerticalAlignment.Center };
         var row = new Border
         {

@@ -16,14 +16,13 @@ namespace Hotzone.App;
 public sealed class JobRowView : Border
 {
     private const double TrackWidth = 170;
-    private static readonly FontFamily IconFont = new("Segoe Fluent Icons, Segoe MDL2 Assets");
     private static readonly Brush ErrorBrush = Freeze(new LinearGradientBrush(Color.FromRgb(0xFF, 0x6B, 0x6B), Color.FromRgb(0xFF, 0x3B, 0x30), 90));
     private static readonly Brush DoneBrush = Freeze(new LinearGradientBrush(Color.FromRgb(0x4C, 0xD9, 0x64), Color.FromRgb(0x2F, 0xB8, 0x4A), 90));
 
     private readonly PanelTheme _theme;
     private readonly bool _showTime;
     private readonly Ellipse _iconCircle = new();
-    private readonly TextBlock _icon = new() { FontFamily = IconFont, FontSize = 15, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+    private readonly IconView _icon = new("page", 20) { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _time = new() { FontSize = 11, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _detail = new() { FontSize = 12, Margin = new Thickness(0, 1, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
@@ -50,7 +49,7 @@ public sealed class JobRowView : Border
         _detail.Foreground = theme.Caption;
         _time.Foreground = theme.Caption;
         _percent.Foreground = theme.Caption;
-        _fill.Background = theme.Hover;
+        _fill.Background = theme.Accent;
         _fill.RenderTransform = _fillMove;
 
         var icon = new Grid { Width = 36, Height = 36, VerticalAlignment = VerticalAlignment.Top, Children = { _iconCircle, _icon } };
@@ -102,7 +101,7 @@ public sealed class JobRowView : Border
         {
             case JobStatus.Running:
                 _iconCircle.Fill = _theme.Hub;
-                _icon.Text = job.Glyph;
+                _icon.Icon = job.Glyph;
                 _progressRow.Visibility = Visibility.Visible;
                 _buttons.Visibility = Visibility.Collapsed;
                 if (job.Progress is { } p) ShowProgress(p);
@@ -110,7 +109,7 @@ public sealed class JobRowView : Border
                 break;
             case JobStatus.Done:
                 _iconCircle.Fill = DoneBrush;
-                _icon.Text = ""; // CheckMark
+                _icon.Icon = "check";
                 Finish();
                 if (job.Results.Count > 0)
                 {
@@ -121,7 +120,7 @@ public sealed class JobRowView : Border
                 break;
             default:
                 _iconCircle.Fill = ErrorBrush;
-                _icon.Text = ""; // Error
+                _icon.Icon = "error";
                 Finish();
                 AddButton("로그 보기", () => Shell(Log.FilePath));
                 break;

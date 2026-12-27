@@ -12,6 +12,7 @@ public enum JobStatus { Running, Done, Failed }
 /// </summary>
 public sealed class JobRecord
 {
+    /// <summary><see cref="IconArt"/>의 그림 이름. 0.3.0까지의 기록에는 글꼴 기호가 들어 있지만, 끝난 작업은 완료·실패 그림만 보여 주므로 그대로 둔다.</summary>
     public required string Glyph { get; init; }
     /// <summary>"JPG 변환", "ZIP 압축" 같은 동작 이름.</summary>
     public required string Action { get; init; }

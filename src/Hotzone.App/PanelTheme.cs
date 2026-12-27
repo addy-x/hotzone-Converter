@@ -7,6 +7,7 @@ public enum PanelThemeKind { GlassLight, GlassDark }
 
 /// <summary>
 /// 원형 패널의 색·질감. 글라스 테마는 iOS 18 제어 센터 느낌(반투명 유리 + 위쪽 광택 + 흰 테두리 + 시스템 블루).
+/// 커서를 올린 칸은 앱 아이콘에서 불이 켜진 조각과 같은 주황이다.
 /// Windows 아크릴 흐림은 사각형 창 전체에만 걸려 원판 모양에 쓸 수 없으므로, 유리감은 반투명 그라데이션과 광택으로 낸다.
 /// </summary>
 public sealed class PanelTheme
@@ -22,8 +23,11 @@ public sealed class PanelTheme
     public required Brush Label { get; init; }
     public required Brush Caption { get; init; }
     public required Brush Glyph { get; init; }
+    /// <summary>커서를 올린 칸.</summary>
     public required Brush Hover { get; init; }
     public required Brush HoverText { get; init; }
+    /// <summary>진행 막대.</summary>
+    public required Brush Accent { get; init; }
     public required Brush Hub { get; init; }
     public Brush? HubRim { get; init; }
     public double ShadowOpacity { get; init; } = 0.5;
@@ -38,6 +42,8 @@ public sealed class PanelTheme
     public static readonly IReadOnlyList<PanelThemeKind> All = Enum.GetValues<PanelThemeKind>();
 
     private static readonly Brush SystemBlue = Vertical(Color.FromRgb(0x40, 0xA0, 0xFF), Color.FromRgb(0x0A, 0x7A, 0xFF));
+    /// <summary>흰 글자 대비가 가장 옅은 위쪽에서도 3.4:1, 아래쪽은 5:1 (파랑은 2.7~4.0:1).</summary>
+    private static readonly Brush HotOrange = Vertical(Color.FromRgb(0xE8, 0x60, 0x0F), Color.FromRgb(0xC2, 0x44, 0x05));
 
     private static readonly PanelTheme GlassLight = new()
     {
@@ -51,8 +57,9 @@ public sealed class PanelTheme
         Label = Solid(Color.FromRgb(0x1C, 0x1C, 0x1E)),
         Caption = Solid(Color.FromRgb(0x86, 0x86, 0x8B)),
         Glyph = Solid(Color.FromRgb(0x0A, 0x7A, 0xFF)),
-        Hover = SystemBlue,
+        Hover = HotOrange,
         HoverText = Brushes.White,
+        Accent = SystemBlue,
         Hub = SystemBlue,
         HubRim = Solid(Argb(0xE6, 0xFF, 0xFF, 0xFF)),
         ShadowOpacity = 0.28,
@@ -71,8 +78,9 @@ public sealed class PanelTheme
         Label = Brushes.White,
         Caption = Solid(Argb(0x8C, 0xFF, 0xFF, 0xFF)),
         Glyph = Solid(Argb(0xE6, 0xFF, 0xFF, 0xFF)),
-        Hover = SystemBlue,
+        Hover = HotOrange,
         HoverText = Brushes.White,
+        Accent = SystemBlue,
         Hub = SystemBlue,
         HubRim = Solid(Argb(0x5C, 0xFF, 0xFF, 0xFF)),
         ShadowOpacity = 0.5,

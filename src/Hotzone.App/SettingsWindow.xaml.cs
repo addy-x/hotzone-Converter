@@ -20,10 +20,9 @@ public partial class SettingsWindow : Window
     private static readonly Color Accent = Color.FromRgb(0x0A, 0x84, 0xFF); // iOS 시스템 블루
     private static readonly Brush AccentBrush = new SolidColorBrush(Accent);
     private static readonly Brush OffBrush = new SolidColorBrush(Color.FromRgb(0x48, 0x48, 0x4E));
-    private static readonly FontFamily IconFont = new("Segoe Fluent Icons, Segoe MDL2 Assets");
 
     private readonly JobHistory _history;
-    private readonly (string Key, string Glyph, string Label, FrameworkElement Page)[] _pages;
+    private readonly (string Key, string Label, FrameworkElement Page)[] _pages;
     private AppSettings _settings;
     private string _page = "general";
 
@@ -36,11 +35,12 @@ public partial class SettingsWindow : Window
         InitializeComponent();
         _pages =
         [
-            ("general", "", "일반", GeneralPage),
-            ("look", "", "모양", LookPage),
-            ("hotzone", "", "핫존", HotzonePage),
-            ("toast", "", "알림", ToastPage),
-            ("history", "", "작업 기록", HistoryPage),
+            // 키는 IconArt의 그림 이름이기도 하다
+            ("general", "일반", GeneralPage),
+            ("look", "모양", LookPage),
+            ("hotzone", "핫존", HotzonePage),
+            ("toast", "알림", ToastPage),
+            ("history", "작업 기록", HistoryPage),
         ];
         AppIcon.Source = TrayIcon.ImageSource;
         VersionText.Text = $"버전 {AppInfo.Version}";
@@ -57,7 +57,7 @@ public partial class SettingsWindow : Window
     public void ShowPage(string key)
     {
         _page = key;
-        foreach (var (k, _, _, page) in _pages) page.Visibility = k == key ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var (k, _, page) in _pages) page.Visibility = k == key ? Visibility.Visible : Visibility.Collapsed;
         RenderNav();
         Scroller.ScrollToTop();
     }
@@ -105,11 +105,11 @@ public partial class SettingsWindow : Window
     private void RenderNav()
     {
         Nav.Children.Clear();
-        foreach (var (key, glyph, label, _) in _pages)
+        foreach (var (key, label, _) in _pages)
         {
             var current = key == _page;
             var row = new StackPanel { Orientation = Orientation.Horizontal };
-            row.Children.Add(new TextBlock { Text = glyph, FontFamily = IconFont, FontSize = 15, Width = 22, VerticalAlignment = VerticalAlignment.Center, Foreground = current ? Brushes.White : new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)) });
+            row.Children.Add(new IconView(key, 20) { VerticalAlignment = VerticalAlignment.Center, Foreground = current ? Brushes.White : new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)) });
             row.Children.Add(new TextBlock { Text = label, FontSize = 14, Margin = new Thickness(8, 0, 0, 0), FontWeight = current ? FontWeights.SemiBold : FontWeights.Normal, VerticalAlignment = VerticalAlignment.Center });
             var item = new Border
             {

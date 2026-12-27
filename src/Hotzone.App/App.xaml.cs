@@ -171,7 +171,7 @@ public partial class App : Application
     {
         var action = ActionName(target);
         var detail = files.Count == 1 ? Path.GetFileName(files[0]) : $"{Path.GetFileName(files[0])} 외 {files.Count - 1}개";
-        var job = new JobRecord { Glyph = PanelArt.Glyph(target), Action = action, Detail = detail };
+        var job = new JobRecord { Glyph = target, Action = action, Detail = detail };
         _history!.Add(job);
         _toasts!.Add(job);
         using var working = _running!.Working(); // 설치 프로그램은 변환이 끝나기를 기다린다

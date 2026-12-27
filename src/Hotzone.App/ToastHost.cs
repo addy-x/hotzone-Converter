@@ -19,13 +19,12 @@ namespace Hotzone.App;
 public sealed class ToastHost : Window
 {
     private const double CardWidth = 360, ShadowPad = 22, RowsVisible = 3, RowHeight = 84;
-    private static readonly FontFamily IconFont = new("Segoe Fluent Icons, Segoe MDL2 Assets");
 
     private readonly Border _card;
     private readonly StackPanel _rows = new();
     private readonly TextBlock _summary = new() { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
     private readonly TextBlock _header = new() { Text = "변환 작업", FontSize = 14, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-    private readonly TextBlock _close = new() { Text = "", FontFamily = IconFont, FontSize = 11, Cursor = Cursors.Hand, VerticalAlignment = VerticalAlignment.Center, ToolTip = "닫기" };
+    private readonly IconView _close = new("close", 14) { Cursor = Cursors.Hand, VerticalAlignment = VerticalAlignment.Center, ToolTip = "닫기" };
     private readonly DispatcherTimer _dismiss = new();
     private string? _placedMonitor;
     private PanelThemeKind? _themeKind;
