@@ -47,7 +47,7 @@ internal static class Entries
                 key.SetValue("DisplayName", App.Name);
                 key.SetValue("DisplayVersion", version);
                 key.SetValue("DisplayIcon", exe);
-                key.SetValue("Publisher", "ADER");
+                key.SetValue("Publisher", "Addy");
                 key.SetValue("InstallLocation", folder);
                 key.SetValue("UninstallString", remove);
                 key.SetValue("QuietUninstallString", remove + " /S");
